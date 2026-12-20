@@ -12,8 +12,11 @@ if (typeof screenshotDialog.showModal === 'function') {
 
       event.preventDefault();
       opener = link;
+      const thumbnail = link.querySelector('img');
+      screenshot.width = Number(thumbnail.getAttribute('width'));
+      screenshot.height = Number(thumbnail.getAttribute('height'));
       screenshot.src = link.href;
-      screenshot.alt = link.querySelector('img').alt;
+      screenshot.alt = thumbnail.alt;
       caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
       screenshotDialog.showModal();
     });
