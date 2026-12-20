@@ -127,6 +127,7 @@ h1 span { color: var(--accent); }
   gap: 1rem;
   margin-block: .85rem 1.4rem;
 }
+.project-gallery--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-gallery a { display: block; border-radius: 8px; }
 .project-gallery img {
   display: block;
@@ -135,6 +136,7 @@ h1 span { color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: inherit;
 }
+.project-gallery--three img { aspect-ratio: 4 / 3; object-fit: contain; background: var(--paper); }
 .project-gallery figcaption { margin-top: .3rem; color: var(--muted); font-size: .88rem; }
 .project-gallery a[aria-haspopup="dialog"] { cursor: zoom-in; }
 .screenshot-dialog {
