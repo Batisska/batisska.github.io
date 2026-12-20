@@ -136,6 +136,46 @@ h1 span { color: var(--accent); }
   border-radius: inherit;
 }
 .project-gallery figcaption { margin-top: .3rem; color: var(--muted); font-size: .88rem; }
+.project-gallery a[aria-haspopup="dialog"] { cursor: zoom-in; }
+.screenshot-dialog {
+  max-inline-size: calc(100% - 2rem);
+  max-block-size: calc(100% - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.screenshot-dialog::backdrop { background: rgb(14 22 17 / 82%); }
+.screenshot-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .85rem;
+  font-weight: 650;
+}
+.screenshot-dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-inline-size: min(100%, 1440px);
+  max-block-size: calc(100dvh - 7rem);
+  margin-inline: auto;
+  object-fit: contain;
+}
+.screenshot-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green-paper);
+  color: var(--ink);
+  font: 1.65rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.screenshot-close:hover { background: var(--line); }
+.screenshot-close:focus-visible { outline: 2px solid #347a50; outline-offset: 2px; }
 
 @media (max-width: 650px) {
   .project-index ul, .project-gallery { grid-template-columns: 1fr; }

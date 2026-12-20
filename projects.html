@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#f5f3ed">
   <link rel="canonical" href="https://batisska.github.io/projects.html">
   <link rel="stylesheet" href="styles.css">
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -65,14 +66,14 @@
           <h3 id="astrios-screenshots">Скриншоты интерфейса</h3>
           <div class="project-gallery" aria-labelledby="astrios-screenshots">
             <figure>
-              <a href="assets/astrios/dashboard.webp">
-                <img src="assets/astrios/dashboard.webp" width="1440" height="1000" alt="Открыть скриншот сводки Astrios с диаграммами задач и проектов" loading="lazy" decoding="async">
+              <a href="assets/astrios/dashboard.webp" aria-label="Увеличить скриншот сводки Astrios">
+                <img src="assets/astrios/dashboard.webp" width="1440" height="1000" alt="Сводка Astrios с диаграммами задач и проектов" loading="lazy" decoding="async">
               </a>
               <figcaption>Сводка проектов и задач</figcaption>
             </figure>
             <figure>
-              <a href="assets/astrios/agile-boards.webp">
-                <img src="assets/astrios/agile-boards.webp" width="1440" height="1000" alt="Открыть скриншот доски Astrios с задачами учебного проекта по статусам" loading="lazy" decoding="async">
+              <a href="assets/astrios/agile-boards.webp" aria-label="Увеличить скриншот доски задач Astrios">
+                <img src="assets/astrios/agile-boards.webp" width="1440" height="1000" alt="Доска Astrios с задачами учебного проекта по статусам" loading="lazy" decoding="async">
               </a>
               <figcaption>Доска задач учебного проекта</figcaption>
             </figure>
@@ -279,6 +280,18 @@
       </div>
     </div>
   </main>
+
+  <dialog id="screenshot-dialog" class="screenshot-dialog" aria-labelledby="screenshot-caption">
+    <div>
+      <div class="screenshot-toolbar">
+        <p id="screenshot-caption">Скриншот Astrios</p>
+        <form method="dialog">
+          <button type="submit" class="screenshot-close" aria-label="Закрыть скриншот" autofocus>×</button>
+        </form>
+      </div>
+      <img src="assets/astrios/dashboard.webp" alt="" width="1440" height="1000" loading="lazy">
+    </div>
+  </dialog>
 
   <footer class="footer" id="contacts">
     <div class="wrap footer-inner">
