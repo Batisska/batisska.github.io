@@ -64,6 +64,7 @@ h1 span { color: var(--accent); }
 .section h2 { margin-bottom: 1.55rem; }
 .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .card { display: flex; flex-direction: column; gap: .8rem; padding: clamp(1rem, 2.5vw, 1.65rem); background: #fbfaf6; border: 1px solid var(--line); border-radius: 10px; }
+.card-featured { grid-column: 1 / -1; }
 .card p:not(.kicker, .stack), .job div > p:last-child { color: var(--muted); }
 .card .stack { padding-top: .85rem; margin-top: auto; }
 .job { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1.15rem; padding-block: 1.45rem; border-top: 1px solid var(--line); }
