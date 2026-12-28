@@ -2,6 +2,7 @@
   const summary = document.querySelector('#activity-summary');
   const calendar = document.querySelector('#activity-calendar');
   const detail = document.querySelector('#activity-detail');
+  const scroller = calendar.querySelector('.activity-scroll');
   const months = document.querySelector('#activity-months');
   const grid = document.querySelector('#activity-days');
   const source = 'https://github-contributions-api.jogruber.de/v4/Batisska?y=last';
@@ -68,6 +69,7 @@
   }
 
   function render(days, stale = false) {
+    const firstRender = !buttons.length;
     const active = grid.contains(document.activeElement);
     const previousDate = buttons[selected]?.dataset.date;
     const offset = (new Date(days[0].date).getUTCDay() + 6) % 7;
@@ -111,6 +113,8 @@
     const total = days.reduce((sum, day) => sum + day.count, 0);
     summary.textContent = `${contributionCount(total)} за год${stale ? ' · сохранённые данные' : ''}`;
     calendar.hidden = false;
+    // On narrow screens, start at the latest weeks; later refreshes keep the reader's position.
+    if (firstRender) scroller.scrollLeft = scroller.scrollWidth;
     if (active) buttons[selected].focus();
   }
 
