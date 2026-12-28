@@ -71,7 +71,8 @@
   function render(days, stale = false) {
     const firstRender = !buttons.length;
     const active = grid.contains(document.activeElement);
-    const previousDate = buttons[selected]?.dataset.date;
+    // Keep a day the reader picked; otherwise follow the latest day.
+    const previousDate = selected < buttons.length - 1 ? buttons[selected]?.dataset.date : undefined;
     const offset = (new Date(days[0].date).getUTCDay() + 6) % 7;
     const weekCount = Math.ceil((days.length + offset) / 7);
     const monthLabels = document.createDocumentFragment();
@@ -126,32 +127,42 @@
     return contributions;
   }
 
+  async function showSaved(cached) {
+    try {
+      const days = cached?.contributions ?? await fetchDays('assets/github-activity.json');
+      if (!buttons.length) render(days, true);
+    } catch {
+      // Fresh data may still arrive.
+    }
+  }
+
   async function refresh() {
     const today = new Date().toISOString().slice(0, 10);
     if (refreshing || loadedDay === today || Date.now() < nextAttempt) return;
     refreshing = true;
     const cached = readCache();
-    try {
-      if (cached?.day === today) {
-        render(cached.contributions);
-      } else {
-        const contributions = await fetchDays(source);
-        render(contributions);
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify({ day: today, contributions }));
-        } catch {
-          // Storage is optional.
-        }
-      }
+    if (cached?.day === today) {
+      render(cached.contributions);
       loadedDay = today;
+      refreshing = false;
+      return;
+    }
+    // Show saved data at once instead of waiting for the remote service.
+    const saved = buttons.length ? null : showSaved(cached);
+    try {
+      const contributions = await fetchDays(source);
+      render(contributions);
+      loadedDay = today;
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify({ day: today, contributions }));
+      } catch {
+        // Storage is optional.
+      }
     } catch {
       nextAttempt = Date.now() + 30 * 60 * 1000;
+      await saved;
       if (!buttons.length) {
-        try {
-          render(cached?.contributions ?? await fetchDays('assets/github-activity.json'), true);
-        } catch {
-          summary.textContent = 'Календарь временно недоступен. Активность можно посмотреть в профиле GitHub.';
-        }
+        summary.textContent = 'Календарь временно недоступен. Активность можно посмотреть в профиле GitHub.';
       }
     } finally {
       refreshing = false;
